@@ -12,7 +12,7 @@ from settings import settings
 from auth.handlers import handlers as auth_handlers
 from sendlater.sendlater import handlers as sendlater_handlers
 from thyme.thyme import handlers as thyme_handlers
-from thyme.redirection import redirection_application
+from thyme.redirection import redirection_application, WwwRedirectHandler
 
 
 def main():
@@ -63,6 +63,8 @@ def main():
         handlers,
         **tornado_settings
     )
+    # Host-specific rules are matched before the default handlers above.
+    application.add_handlers(r'www\..*', [(r'/.*', WwwRedirectHandler)])
 
     if ssl:
         assert certfile is not None
